@@ -17,7 +17,7 @@ directement depuis le site.
 ### Première configuration (une seule fois)
 
 1. Créer un jeton GitHub *fine-grained* limité au dépôt `journal-intime`, permission **Contents : Read and write**.
-2. Ouvrir `https://<adresse-du-site>/setup.html`, coller le jeton, choisir un mot de passe (12 caractères minimum).
+2. Ouvrir `https://<adresse-du-site>/setup.html`, coller le jeton, choisir un mot de passe (4 caractères minimum).
 3. La page chiffre le jeton avec le mot de passe et enregistre `data/config.json` dans le dépôt.
 4. Attendre 1 à 2 minutes le redéploiement.
 

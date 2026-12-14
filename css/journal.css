@@ -1,20 +1,20 @@
 /* journal.css — Charte graphique du journal intime (palette rose, polices, pages lignées, décors) */
 
 :root {
-  --fond: #f9d9e3;
-  --couverture: #e8789f;
-  --couverture-fonce: #c9507a;
-  --papier: #fff8f2;
-  --ligne: #f4c2d2;
-  --marge: #ee6a9a;
-  --encre: #5a2a43;
-  --encre-douce: #8a5670;
-  --gain: #cdefd9;
-  --gain-bord: #6cbf8c;
-  --perte: #f8c9cf;
-  --perte-bord: #d9576f;
-  --surligneur: #f9b8cf;
-  --or: #e2b64c;
+  --fond: #f8ece9;
+  --couverture: #dca3b4;
+  --couverture-fonce: #b77a8f;
+  --papier: #fffbf7;
+  --ligne: #efdbe0;
+  --marge: #e3a9ba;
+  --encre: #5b4049;
+  --encre-douce: #8d7078;
+  --gain: #e1f1e3;
+  --gain-bord: #94c39d;
+  --perte: #f8e1e3;
+  --perte-bord: #c98a94;
+  --surligneur: #f5d6df;
+  --or: #d9bb72;
 
   --interligne: 32px;
   --police-titre: 'Dancing Script', 'Brush Script MT', cursive;
@@ -43,8 +43,8 @@ body {
   font-family: var(--police-texte);
   color: var(--encre);
   background-color: var(--fond);
-  background-image: radial-gradient(rgba(232, 120, 159, 0.18) 1.5px, transparent 1.6px);
-  background-size: 22px 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23efcfd8' opacity='.55'%3E%3Ccircle cx='16' cy='12' r='2.4'/%3E%3Ccircle cx='19.4' cy='14.5' r='2.4'/%3E%3Ccircle cx='18.1' cy='18.5' r='2.4'/%3E%3Ccircle cx='13.9' cy='18.5' r='2.4'/%3E%3Ccircle cx='12.6' cy='14.5' r='2.4'/%3E%3C/g%3E%3Ccircle cx='16' cy='15.5' r='1.6' fill='%23f3dca4' opacity='.7'/%3E%3Ccircle cx='48' cy='46' r='1.6' fill='%23d9e8d9'/%3E%3Ccircle cx='44' cy='50' r='1.2' fill='%23e6d6ee'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
 }
 
 [hidden] {
@@ -86,7 +86,7 @@ body {
 
 .bouton:hover {
   transform: translateY(-1px);
-  background: #ffeef4;
+  background: #fbf0f2;
 }
 
 .bouton.principal {
@@ -112,7 +112,7 @@ body {
   align-items: center;
   gap: 12px;
   padding: 0 16px;
-  background: rgba(255, 248, 242, 0.85);
+  background: rgba(255, 251, 247, 0.85);
   border-bottom: 2px dashed var(--ligne);
   backdrop-filter: blur(4px);
 }
@@ -188,8 +188,8 @@ body {
   padding: 22px;
   border-radius: 10px 22px 22px 10px;
   background:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.06) 0 6px, transparent 6px 12px),
-    linear-gradient(135deg, #f191b4, var(--couverture) 55%, var(--couverture-fonce));
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px),
+    linear-gradient(135deg, #f1cbd5, var(--couverture) 55%, #c98ea1);
   box-shadow:
     inset 14px 0 18px -10px rgba(90, 42, 67, 0.45),
     0 18px 40px rgba(90, 42, 67, 0.28);
@@ -214,7 +214,7 @@ body {
   font-family: var(--police-titre);
   font-size: clamp(40px, 7vw, 64px);
   line-height: 1.1;
-  text-shadow: 0 2px 0 var(--couverture-fonce);
+  text-shadow: 0 2px 0 rgba(150, 90, 110, 0.45);
 }
 
 .couverture-sous-titre {
@@ -236,15 +236,31 @@ body {
   object-fit: cover;
 }
 
-.couverture-coeurs svg {
-  width: 48px;
-  height: 48px;
-  margin: 0 4px;
+.couverture-cadre {
+  position: relative;
 }
 
-.couverture-coeurs svg:nth-child(2) {
-  transform: translateY(-10px) rotate(12deg);
+.couverture-bouquet {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
 }
+
+.couverture-bouquet svg:nth-child(odd) {
+  transform: translateY(8px) rotate(-10deg);
+}
+
+.coin-fleuri {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.coin-fleuri.haut-gauche { top: 10px; left: 10px; }
+.coin-fleuri.haut-droite { top: 10px; right: 10px; transform: scaleX(-1); }
+.coin-fleuri.bas-gauche { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.coin-fleuri.bas-droite { bottom: 10px; right: 10px; transform: scale(-1); }
 
 .couverture-actions {
   display: flex;
@@ -276,8 +292,8 @@ body {
   place-items: center;
   transform: translateY(-50%);
   border-radius: 12px;
-  background: linear-gradient(135deg, #f7dc8c, var(--or));
-  color: #b58a2a;
+  background: linear-gradient(135deg, #f1dfa8, var(--or));
+  color: #a88a3e;
   box-shadow: 0 4px 10px rgba(90, 42, 67, 0.3);
 }
 
@@ -563,17 +579,32 @@ body {
 }
 
 .washi-rayures {
-  background: repeating-linear-gradient(45deg, #f7a8c4 0 8px, #fff1f6 8px 16px);
+  background: repeating-linear-gradient(45deg, #f2cfd9 0 8px, #fff6f8 8px 16px);
 }
 
 .washi-pois {
-  background-color: #c9b6f2;
+  background-color: #ddd2ef;
   background-image: radial-gradient(#fff 2px, transparent 2.5px);
   background-size: 12px 12px;
 }
 
 .washi-uni {
-  background: #a8dceb;
+  background: #cfe3d2;
+}
+
+.washi-fleurs {
+  background-color: #f6e3d6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cg fill='%23e8b4c6'%3E%3Ccircle cx='10' cy='7' r='2'/%3E%3Ccircle cx='13' cy='10' r='2'/%3E%3Ccircle cx='10' cy='13' r='2'/%3E%3Ccircle cx='7' cy='10' r='2'/%3E%3C/g%3E%3Ccircle cx='10' cy='10' r='1.4' fill='%23f2c96b'/%3E%3C/svg%3E");
+  background-size: 20px 20px;
+}
+
+.guirlande {
+  position: absolute;
+  left: 6px;
+  bottom: 34px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
 }
 
 /* ---------- Marque-pages des chapitres ---------- */
@@ -609,14 +640,14 @@ body {
 
 .onglet.actif {
   font-weight: bold;
-  box-shadow: 2px 2px 0 var(--couverture-fonce);
+  box-shadow: 2px 2px 0 var(--couverture);
 }
 
-.onglet-0 { background: #f7a8c4; }
-.onglet-1 { background: #c9b6f2; }
-.onglet-2 { background: #a8dceb; }
-.onglet-3 { background: #f9c98a; }
-.onglet-4 { background: #b8e6c9; }
+.onglet-0 { background: #f2cfd9; }
+.onglet-1 { background: #ddd2ef; }
+.onglet-2 { background: #d3e5f0; }
+.onglet-3 { background: #f6dcc6; }
+.onglet-4 { background: #d4ead7; }
 
 .sans-onglets .onglets {
   display: none;
@@ -730,6 +761,12 @@ body {
 
   .page::before {
     left: 36px;
+  }
+
+  .guirlande {
+    left: 0;
+    transform: scale(0.8);
+    transform-origin: bottom left;
   }
 
   .page-contenu {

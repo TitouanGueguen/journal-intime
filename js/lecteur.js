@@ -2,7 +2,7 @@
 
 import { paginerLivre } from './pagination.js';
 import { echapper } from './format.js';
-import { stickersPour, washiPour, ICONE_CADENAS, DECOR_COUVERTURE } from './decors.js';
+import { stickersPour, washiPour, ICONE_CADENAS, DECOR_COUVERTURE, COINS_COUVERTURE } from './decors.js';
 
 const CLE_POSITION = 'journal-position';
 const CLE_ANIMATIONS = 'journal-animations';
@@ -305,6 +305,7 @@ export class Lecteur {
     this.el.couverture.innerHTML = `
       <div class="couverture-livre">
         <div class="couverture-cadre">
+          ${COINS_COUVERTURE}
           ${l.couverture ? `<img class="couverture-image" src="${echapper(l.couverture)}" alt="">` : DECOR_COUVERTURE}
           <h1 class="couverture-titre">${echapper(l.titre || 'Mon journal')}</h1>
           ${l.sousTitre ? `<p class="couverture-sous-titre">${echapper(l.sousTitre)}</p>` : ''}

@@ -29,7 +29,7 @@ body.apercu .panneau-edition {
   top: 0;
   z-index: 1;
   padding: 14px 18px 12px;
-  background: #ffeef4;
+  background: #fbf0f2;
   border-bottom: 2px dashed var(--ligne);
 }
 
@@ -201,12 +201,12 @@ body.apercu .panneau-edition {
 
 .bloc-edition.type-gain {
   border-left-color: var(--gain-bord);
-  background: #f2fbf5;
+  background: #f4faf5;
 }
 
 .bloc-edition.type-perte {
   border-left-color: var(--perte-bord);
-  background: #fdf1f3;
+  background: #fcf4f5;
 }
 
 .etiquette {
@@ -437,7 +437,7 @@ body.mode-edition .cadenas {
 .setup code {
   padding: 1px 6px;
   border-radius: 6px;
-  background: #ffeef4;
+  background: #fbf0f2;
 }
 
 .setup textarea {

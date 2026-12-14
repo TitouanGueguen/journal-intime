@@ -1,77 +1,7 @@
 {
   "titre": "Mon journal",
-  "sousTitre": "Mes petits secrets",
+  "sousTitre": "",
   "auteur": "",
   "couverture": "",
-  "chapitres": [
-    {
-      "id": "ch-rentree",
-      "nom": "La rentrée",
-      "paragraphes": [
-        {
-          "id": "p-lundi",
-          "titre": "Lundi matin",
-          "sousTitre": "Le jour où tout a commencé",
-          "blocs": [
-            {
-              "type": "texte",
-              "contenu": "Cher journal,\nAujourd'hui c'était la rentrée. J'avais mis ma veste rose préférée et j'ai failli rater le bus. Dans la cour, une fille aux lunettes rondes m'a souri et m'a demandé si j'étais aussi en **4e B**. On s'est assises à côté toute la matinée."
-            },
-            {
-              "type": "gain",
-              "libelle": "Nouvelle amie",
-              "valeur": "+1"
-            },
-            {
-              "type": "texte",
-              "contenu": "À midi, j'ai ouvert mon sac et… *catastrophe*, ma trousse était restée sur mon bureau. J'ai dû emprunter un stylo toute la journée."
-            },
-            {
-              "type": "perte",
-              "libelle": "Trousse oubliée",
-              "valeur": "-1"
-            }
-          ]
-        },
-        {
-          "id": "p-mardi",
-          "titre": "Mardi soir",
-          "sousTitre": "Un secret bien gardé",
-          "blocs": [
-            {
-              "type": "texte",
-              "contenu": "Ce soir, je t'écris sous la couette avec ma lampe de poche. J'ai décidé que ce journal serait mon coffre-fort : tout ce que j'écris ici reste ici. Promis, juré, craché.\n\nDemain, il y a contrôle de maths. Je n'ai pas du tout révisé les fractions. __Note pour moi-même__ : arrêter de dessiner des cœurs dans les marges pendant les cours."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch-vacances",
-      "nom": "Les vacances",
-      "paragraphes": [
-        {
-          "id": "p-plage",
-          "titre": "Premier jour à la mer",
-          "sousTitre": "",
-          "blocs": [
-            {
-              "type": "texte",
-              "contenu": "Le vent sentait le sel et les crêpes. J'ai trouvé un coquillage en forme de cœur, je l'ai collé juste ici, sur cette page."
-            },
-            {
-              "type": "gain",
-              "libelle": "Coquillage porte-bonheur",
-              "valeur": ""
-            },
-            {
-              "type": "perte",
-              "libelle": "Coup de soleil sur le nez",
-              "valeur": "-2"
-            }
-          ]
-        }
-      ]
-    }
-  ]
+  "chapitres": []
 }

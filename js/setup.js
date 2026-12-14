@@ -26,8 +26,8 @@ $('formulaire').addEventListener('submit', async (e) => {
     afficher('Les deux mots de passe ne sont pas identiques.', 'erreur');
     return;
   }
-  if (mdp.length < 12) {
-    afficher('Le mot de passe doit faire au moins 12 caractères.', 'erreur');
+  if (mdp.length < 4) {
+    afficher('Le mot de passe doit faire au moins 4 caractères.', 'erreur');
     return;
   }
 
