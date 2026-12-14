@@ -3,7 +3,7 @@
 const svg = (contenu, taille = 24, vue = '0 0 24 24') =>
   `<svg viewBox="${vue}" width="${taille}" height="${taille}" aria-hidden="true" focusable="false">${contenu}</svg>`;
 
-const COEUR = 'M12 20.5s-7.2-4.4-9.2-8.9C1.3 8.3 3.3 4.8 6.6 4.8c2 0 3.6 1.1 5.4 3 1.8-1.9 3.4-3 5.4-3 3.3 0 5.3 3.5 3.8 6.8-2 4.5-9.2 8.9-9.2 8.9z';
+export const COEUR = 'M12 20.5s-7.2-4.4-9.2-8.9C1.3 8.3 3.3 4.8 6.6 4.8c2 0 3.6 1.1 5.4 3 1.8-1.9 3.4-3 5.4-3 3.3 0 5.3 3.5 3.8 6.8-2 4.5-9.2 8.9-9.2 8.9z';
 
 export const ICONES = {
   coeur: svg(`<path d="${COEUR}" fill="#D98FAB"/>`),

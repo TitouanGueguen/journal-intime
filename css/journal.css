@@ -228,6 +228,17 @@ body {
   opacity: 0.9;
 }
 
+.couverture-coeur {
+  width: min(62%, 260px);
+  max-height: 36%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(120, 60, 85, 0.35));
+}
+
+.couverture-coeur image {
+  image-rendering: pixelated;
+}
+
 .couverture-image {
   max-width: 70%;
   max-height: 40%;
@@ -712,30 +723,129 @@ body {
 
 /* ---------- Animation de page tournée ---------- */
 
-@keyframes tourner-suivant {
-  from { transform: rotateY(-28deg); opacity: 0.3; }
-  to { transform: none; opacity: 1; }
+.pages {
+  position: relative;
 }
 
-@keyframes tourner-precedent {
-  from { transform: rotateY(28deg); opacity: 0.3; }
-  to { transform: none; opacity: 1; }
+.feuille,
+.feuille-cache {
+  position: absolute;
+  top: 0;
+  width: var(--page-l);
+  height: var(--page-h);
+  pointer-events: none;
 }
 
-.anim-suivant {
+.feuille-cache {
+  z-index: 2;
+}
+
+.feuille {
+  z-index: 3;
+  transform-style: preserve-3d;
+  animation-duration: var(--duree-feuille, 750ms);
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1);
+  animation-fill-mode: forwards;
+}
+
+.feuille.vers-gauche {
   transform-origin: left center;
-  animation: tourner-suivant 0.35s ease-out;
+  animation-name: feuille-vers-gauche;
 }
 
-.anim-precedent {
+.feuille.vers-droite {
   transform-origin: right center;
-  animation: tourner-precedent 0.35s ease-out;
+  animation-name: feuille-vers-droite;
+}
+
+.feuille.envol {
+  transform-origin: left center;
+  animation-name: feuille-envol;
+}
+
+.feuille.retour {
+  transform-origin: left center;
+  animation-name: feuille-retour;
+}
+
+@keyframes feuille-vers-gauche {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
+}
+
+@keyframes feuille-vers-droite {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(180deg); }
+}
+
+@keyframes feuille-envol {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
+}
+
+@keyframes feuille-retour {
+  from { transform: rotateY(-180deg); }
+  to { transform: rotateY(0deg); }
+}
+
+/* Le fondu se fait sur les faces : sur la feuille elle-même, il aplatirait la 3D */
+.feuille.envol .feuille-face {
+  animation: feuille-fondu-sortie var(--duree-feuille, 750ms) ease-in forwards;
+}
+
+.feuille.retour .feuille-face {
+  animation: feuille-fondu-entree var(--duree-feuille, 750ms) ease-out forwards;
+}
+
+@keyframes feuille-fondu-sortie {
+  0%, 65% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes feuille-fondu-entree {
+  0% { opacity: 0; }
+  35%, 100% { opacity: 1; }
+}
+
+.feuille-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.feuille-face.dos {
+  transform: rotateY(180deg);
+}
+
+/* Ombre qui passe sur la feuille pendant qu'elle tourne */
+.feuille-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(90, 42, 67, 0.28), rgba(90, 42, 67, 0) 60%);
+  opacity: 0;
+  animation: feuille-ombre var(--duree-feuille, 750ms) ease-in-out;
+}
+
+.feuille.vers-droite .feuille-face::after {
+  background: linear-gradient(270deg, rgba(90, 42, 67, 0.28), rgba(90, 42, 67, 0) 60%);
+}
+
+@keyframes feuille-ombre {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.page.dos-papier {
+  background-color: var(--papier);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim-suivant,
-  .anim-precedent {
-    animation: none;
+  .feuille,
+  .feuille-cache {
+    display: none;
   }
 }
 

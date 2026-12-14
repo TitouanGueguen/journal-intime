@@ -2,11 +2,13 @@
 
 import { paginerLivre } from './pagination.js';
 import { echapper } from './format.js';
-import { stickersPour, washiPour, ICONE_CADENAS, DECOR_COUVERTURE, COINS_COUVERTURE } from './decors.js';
+import { stickersPour, washiPour, ICONE_CADENAS, COINS_COUVERTURE, COEUR } from './decors.js';
 
 const CLE_POSITION = 'journal-position';
 const CLE_ANIMATIONS = 'journal-animations';
 const LARGEUR_PANNEAU = 420;
+const PHOTO_COEUR = 'assets/images/photo-coeur.jpg'; // photo de la couverture (si le livre n'en donne pas)
+const DUREE_FEUILLE = 750; // ms, doit correspondre à --duree-feuille dans journal.css
 
 const lire = (cle) => {
   try { return localStorage.getItem(cle); } catch { return null; }
@@ -245,6 +247,9 @@ export class Lecteur {
     const direction = this.direction;
     this.direction = 0;
     const surCouverture = this.index < 0;
+    const livreVisible = !this.el.livre.hidden;
+    // Pages affichées juste avant (pour la feuille qui se tourne)
+    const anciennes = [...this.el.pages.querySelectorAll(':scope > article.page')].map((e) => e.outerHTML);
     this.el.couverture.hidden = !surCouverture;
     this.el.livre.hidden = surCouverture;
     this.el.barre.hidden = surCouverture;
@@ -262,15 +267,70 @@ export class Lecteur {
       .join('');
 
     const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (direction && this.animations && !mouvementReduit) {
-      const classe = direction > 0 ? 'anim-suivant' : 'anim-precedent';
-      const cible = this.double ? this.el.pages.children[direction > 0 ? 1 : 0] : this.el.pages.firstElementChild;
-      cible?.classList.add(classe);
+    if (direction && this.animations && !mouvementReduit && livreVisible && anciennes.length === visibles.length) {
+      this.tournerFeuille(direction, anciennes);
     }
 
     this.majControles(visibles);
     const p = this.pages[this.index];
     if (p?.type === 'contenu') ecrire(CLE_POSITION, this.hashPour(this.index));
+  }
+
+  /**
+   * Animation de la feuille qui se tourne. Les nouvelles pages sont déjà en place :
+   * on pose par-dessus une « feuille » à deux faces (ancienne page devant, nouvelle derrière)
+   * qui pivote autour de la reliure, et un cache avec l'ancienne page de l'autre côté
+   * tant que la feuille ne l'a pas recouverte.
+   */
+  tournerFeuille(direction, anciennes) {
+    const nouvelles = [...this.el.pages.querySelectorAll(':scope > article.page')].map((e) => e.outerHTML);
+    const dosPapier = '<article class="page seule vide dos-papier" aria-hidden="true"></article>';
+    let devant, derriere, sens, gauche, cache = null;
+
+    if (this.double) {
+      if (direction > 0) {
+        // La page de droite se soulève et vient se poser à gauche
+        devant = anciennes[1]; derriere = nouvelles[0]; sens = 'vers-gauche'; gauche = 'var(--page-l)';
+        cache = { html: anciennes[0], gauche: '0px' };
+      } else {
+        devant = anciennes[0]; derriere = nouvelles[1]; sens = 'vers-droite'; gauche = '0px';
+        cache = { html: anciennes[1], gauche: 'var(--page-l)' };
+      }
+    } else if (direction > 0) {
+      // Une seule page : l'ancienne s'envole vers la gauche
+      devant = anciennes[0]; derriere = dosPapier; sens = 'vers-gauche envol'; gauche = '0px';
+    } else {
+      // Une seule page : la nouvelle revient de la gauche par-dessus l'ancienne
+      devant = nouvelles[0]; derriere = dosPapier; sens = 'retour'; gauche = '0px';
+      cache = { html: anciennes[0], gauche: '0px' };
+    }
+
+    const morceau = (html, classe, left) => {
+      const div = document.createElement('div');
+      div.className = classe;
+      div.style.left = left;
+      div.setAttribute('aria-hidden', 'true');
+      div.inert = true;
+      div.innerHTML = html;
+      return div;
+    };
+
+    const feuille = morceau('', `feuille ${sens}`, gauche);
+    feuille.style.setProperty('--duree-feuille', `${DUREE_FEUILLE}ms`);
+    feuille.append(morceau(devant, 'feuille-face avant', ''), morceau(derriere, 'feuille-face dos', ''));
+    const dessous = cache ? morceau(cache.html, 'feuille-cache', cache.gauche) : null;
+
+    if (dessous) this.el.pages.append(dessous);
+    this.el.pages.append(feuille);
+
+    const finir = () => {
+      feuille.remove();
+      dessous?.remove();
+    };
+    feuille.addEventListener('animationend', (e) => {
+      if (e.target === feuille) finir();
+    });
+    setTimeout(finir, DUREE_FEUILLE + 400); // sécurité si l'événement ne vient pas
   }
 
   rendrePage(i, cote) {
@@ -306,7 +366,7 @@ export class Lecteur {
       <div class="couverture-livre">
         <div class="couverture-cadre">
           ${COINS_COUVERTURE}
-          ${l.couverture ? `<img class="couverture-image" src="${echapper(l.couverture)}" alt="">` : DECOR_COUVERTURE}
+          ${this.htmlPhotoCoeur(l.couverture || PHOTO_COEUR)}
           <h1 class="couverture-titre">${echapper(l.titre || 'Mon journal')}</h1>
           ${l.sousTitre ? `<p class="couverture-sous-titre">${echapper(l.sousTitre)}</p>` : ''}
           ${l.auteur ? `<p class="couverture-auteur">${echapper(l.auteur)}</p>` : ''}
@@ -317,6 +377,15 @@ export class Lecteur {
         </div>
         <div class="couverture-fermoir" aria-hidden="true">${ICONE_CADENAS}</div>
       </div>`;
+  }
+
+  /** Photo découpée en forme de cœur, avec un liseré blanc. */
+  htmlPhotoCoeur(src) {
+    return `<svg class="couverture-coeur" viewBox="0.4 3.9 23.2 17.6" aria-hidden="true" focusable="false">
+      <defs><clipPath id="coeur-photo"><path d="${COEUR}"/></clipPath></defs>
+      <image href="${echapper(src)}" x="1.2" y="2.6" width="21.6" height="21.6" preserveAspectRatio="xMidYMid slice" clip-path="url(#coeur-photo)"/>
+      <path d="${COEUR}" fill="none" stroke="#FFFBF7" stroke-width="0.8" stroke-linejoin="round"/>
+    </svg>`;
   }
 
   majControles(visibles) {
