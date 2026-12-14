@@ -1,1 +1,745 @@
 /* journal.css — Charte graphique du journal intime (palette rose, polices, pages lignées, décors) */
+
+:root {
+  --fond: #f9d9e3;
+  --couverture: #e8789f;
+  --couverture-fonce: #c9507a;
+  --papier: #fff8f2;
+  --ligne: #f4c2d2;
+  --marge: #ee6a9a;
+  --encre: #5a2a43;
+  --encre-douce: #8a5670;
+  --gain: #cdefd9;
+  --gain-bord: #6cbf8c;
+  --perte: #f8c9cf;
+  --perte-bord: #d9576f;
+  --surligneur: #f9b8cf;
+  --or: #e2b64c;
+
+  --interligne: 32px;
+  --police-titre: 'Dancing Script', 'Brush Script MT', cursive;
+  --police-texte: 'Patrick Hand', 'Comic Sans MS', 'Segoe Print', cursive;
+
+  --page-l: 560px;
+  --page-h: 780px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--police-texte);
+  color: var(--encre);
+  background-color: var(--fond);
+  background-image: radial-gradient(rgba(232, 120, 159, 0.18) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marge);
+  outline-offset: 2px;
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid var(--couverture);
+  border-radius: 999px;
+  background: var(--papier);
+  color: var(--encre);
+  font: inherit;
+  font-size: 18px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.bouton:hover {
+  transform: translateY(-1px);
+  background: #ffeef4;
+}
+
+.bouton.principal {
+  background: var(--couverture);
+  color: #fff;
+}
+
+.bouton.principal:hover {
+  background: var(--couverture-fonce);
+}
+
+.bouton:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+
+/* ---------- Barre du haut ---------- */
+
+.barre {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: rgba(255, 248, 242, 0.85);
+  border-bottom: 2px dashed var(--ligne);
+  backdrop-filter: blur(4px);
+}
+
+.bouton-barre {
+  min-height: 40px;
+  padding: 4px 14px;
+  border: 2px solid var(--ligne);
+  border-radius: 999px;
+  background: var(--papier);
+  color: var(--encre);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.bouton-barre:hover {
+  border-color: var(--couverture);
+}
+
+.bouton-icone {
+  margin-left: auto;
+  width: 44px;
+  padding: 0;
+}
+
+.bouton-icone[aria-pressed='false'] {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.choix-chapitre select {
+  max-width: 260px;
+  min-height: 40px;
+  padding: 4px 10px;
+  border: 2px solid var(--ligne);
+  border-radius: 12px;
+  background: var(--papier);
+  color: var(--encre);
+  font: inherit;
+  font-size: 17px;
+}
+
+.indicateur {
+  margin: 0;
+  font-size: 17px;
+  color: var(--encre-douce);
+  white-space: nowrap;
+}
+
+/* ---------- Zone principale ---------- */
+
+.app {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+}
+
+.erreur-chargement {
+  font-size: 22px;
+  text-align: center;
+}
+
+/* ---------- Couverture ---------- */
+
+.couverture-livre {
+  position: relative;
+  width: min(var(--page-l), 92vw);
+  height: var(--page-h);
+  max-height: calc(100vh - 32px);
+  padding: 22px;
+  border-radius: 10px 22px 22px 10px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.06) 0 6px, transparent 6px 12px),
+    linear-gradient(135deg, #f191b4, var(--couverture) 55%, var(--couverture-fonce));
+  box-shadow:
+    inset 14px 0 18px -10px rgba(90, 42, 67, 0.45),
+    0 18px 40px rgba(90, 42, 67, 0.28);
+}
+
+.couverture-cadre {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  border: 3px dashed rgba(255, 248, 242, 0.75);
+  border-radius: 14px;
+  text-align: center;
+  color: #fff;
+}
+
+.couverture-titre {
+  margin: 8px 0 0;
+  font-family: var(--police-titre);
+  font-size: clamp(40px, 7vw, 64px);
+  line-height: 1.1;
+  text-shadow: 0 2px 0 var(--couverture-fonce);
+}
+
+.couverture-sous-titre {
+  margin: 0;
+  font-size: 22px;
+}
+
+.couverture-auteur {
+  margin: 0;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.couverture-image {
+  max-width: 70%;
+  max-height: 40%;
+  border-radius: 12px;
+  border: 4px solid var(--papier);
+  object-fit: cover;
+}
+
+.couverture-coeurs svg {
+  width: 48px;
+  height: 48px;
+  margin: 0 4px;
+}
+
+.couverture-coeurs svg:nth-child(2) {
+  transform: translateY(-10px) rotate(12deg);
+}
+
+.couverture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.couverture-actions .bouton.principal {
+  border-color: var(--papier);
+  background: var(--papier);
+  color: var(--couverture-fonce);
+}
+
+.couverture-actions .bouton:not(.principal) {
+  border-color: var(--papier);
+  background: transparent;
+  color: #fff;
+}
+
+.couverture-fermoir {
+  position: absolute;
+  top: 50%;
+  right: -16px;
+  width: 54px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f7dc8c, var(--or));
+  color: #b58a2a;
+  box-shadow: 0 4px 10px rgba(90, 42, 67, 0.3);
+}
+
+.couverture-fermoir svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* ---------- Livre ouvert ---------- */
+
+.livre {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+
+.pages {
+  display: flex;
+  filter: drop-shadow(0 16px 30px rgba(90, 42, 67, 0.25));
+  perspective: 1600px;
+}
+
+.page {
+  position: relative;
+  width: var(--page-l);
+  height: var(--page-h);
+  overflow: hidden;
+  background-color: var(--papier);
+  border-radius: 6px 14px 14px 6px;
+}
+
+/* Marge verticale rose */
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 52px;
+  border-left: 2px solid var(--marge);
+  opacity: 0.7;
+}
+
+.page.gauche {
+  border-radius: 14px 4px 4px 14px;
+  box-shadow: inset -22px 0 24px -18px rgba(90, 42, 67, 0.35);
+}
+
+.page.droite {
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: inset 22px 0 24px -18px rgba(90, 42, 67, 0.35);
+}
+
+.page.seule {
+  box-shadow: inset 16px 0 18px -14px rgba(90, 42, 67, 0.3);
+}
+
+.page.vide::before {
+  display: none;
+}
+
+/* Zone d'écriture lignée */
+.page-contenu {
+  position: absolute;
+  top: 56px;
+  left: 66px;
+  right: 30px;
+  bottom: 44px;
+  overflow: hidden;
+  font-size: 21px;
+  line-height: var(--interligne);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--interligne) - 1px),
+    var(--ligne) calc(var(--interligne) - 1px),
+    var(--ligne) var(--interligne)
+  );
+  overflow-wrap: break-word;
+}
+
+.page-sommaire .page-contenu {
+  overflow-y: auto;
+}
+
+.numero-page {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--encre-douce);
+}
+
+/* Page invisible de mesure */
+.page.mesure {
+  position: absolute;
+  top: 0;
+  left: -10000px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Contenu ---------- */
+
+.titre-chapitre {
+  margin: 0 0 var(--interligne);
+  background: var(--papier);
+  display: flex;
+  flex-direction: column;
+  line-height: var(--interligne);
+  font-weight: normal;
+}
+
+.chapitre-num {
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marge);
+}
+
+.chapitre-nom {
+  font-family: var(--police-titre);
+  font-size: 40px;
+  line-height: calc(var(--interligne) * 2);
+  color: var(--couverture-fonce);
+}
+
+.entete-para {
+  margin: 0;
+}
+
+.titre-para {
+  margin: 0;
+  font-size: 24px;
+  line-height: var(--interligne);
+  font-weight: normal;
+}
+
+.titre-para span {
+  padding: 0 4px;
+  background: linear-gradient(transparent 52%, var(--surligneur) 52%, var(--surligneur) 92%, transparent 92%);
+}
+
+.sous-titre {
+  margin: 0;
+  font-size: 18px;
+  font-style: italic;
+  line-height: var(--interligne);
+  color: var(--encre-douce);
+}
+
+.texte {
+  margin: 0 0 var(--interligne);
+  text-indent: 1.2em;
+}
+
+.texte.suite {
+  text-indent: 0;
+}
+
+.entete-para + .texte,
+.entete-para + .case {
+  margin-top: 0;
+}
+
+/* Cases gain / perte */
+.case {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: calc(var(--interligne) * 1.5);
+  margin: 4px 0 calc(var(--interligne) / 2 + 4px);
+  padding: 4px 14px;
+  border: 2px dashed;
+  border-radius: 14px;
+  line-height: 1.3;
+  break-inside: avoid;
+}
+
+.case-gain {
+  background: var(--gain);
+  border-color: var(--gain-bord);
+}
+
+.case-perte {
+  background: var(--perte);
+  border-color: var(--perte-bord);
+}
+
+.case-icone {
+  display: grid;
+  flex: none;
+}
+
+.case-signe {
+  flex: none;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.case-gain .case-signe {
+  color: #3f9465;
+}
+
+.case-perte .case-signe {
+  color: var(--perte-bord);
+}
+
+.case-libelle {
+  flex: 1;
+}
+
+.case-valeur {
+  flex: none;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  font-weight: bold;
+}
+
+/* Sommaire */
+.titre-sommaire {
+  margin: 0 0 var(--interligne);
+  background: var(--papier);
+  font-family: var(--police-titre);
+  font-size: 40px;
+  line-height: calc(var(--interligne) * 2);
+  font-weight: 700;
+  color: var(--couverture-fonce);
+}
+
+.liste-sommaire {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste-sommaire a {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--encre);
+  text-decoration: none;
+  line-height: var(--interligne);
+}
+
+.liste-sommaire a:hover .sommaire-nom {
+  color: var(--couverture-fonce);
+  text-decoration: underline wavy var(--marge);
+}
+
+.sommaire-num {
+  color: var(--marge);
+}
+
+.sommaire-nom {
+  flex: 1;
+}
+
+.sommaire-page {
+  color: var(--encre-douce);
+  font-size: 17px;
+}
+
+/* ---------- Décors ---------- */
+
+.sticker {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.washi {
+  position: absolute;
+  top: 8px;
+  z-index: 1;
+  width: 120px;
+  height: 28px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.washi-rayures {
+  background: repeating-linear-gradient(45deg, #f7a8c4 0 8px, #fff1f6 8px 16px);
+}
+
+.washi-pois {
+  background-color: #c9b6f2;
+  background-image: radial-gradient(#fff 2px, transparent 2.5px);
+  background-size: 12px 12px;
+}
+
+.washi-uni {
+  background: #a8dceb;
+}
+
+/* ---------- Marque-pages des chapitres ---------- */
+
+.onglets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 48px;
+  max-height: calc(var(--page-h) - 64px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.onglet {
+  width: 44px;
+  min-height: 44px;
+  flex: none;
+  border: none;
+  border-radius: 0 12px 12px 0;
+  font: inherit;
+  font-size: 18px;
+  color: var(--encre);
+  cursor: pointer;
+  transform: translateX(-8px);
+  transition: transform 0.15s;
+}
+
+.onglet:hover,
+.onglet.actif {
+  transform: translateX(0);
+}
+
+.onglet.actif {
+  font-weight: bold;
+  box-shadow: 2px 2px 0 var(--couverture-fonce);
+}
+
+.onglet-0 { background: #f7a8c4; }
+.onglet-1 { background: #c9b6f2; }
+.onglet-2 { background: #a8dceb; }
+.onglet-3 { background: #f9c98a; }
+.onglet-4 { background: #b8e6c9; }
+
+.sans-onglets .onglets {
+  display: none;
+}
+
+/* ---------- Navigation ---------- */
+
+.navigation {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.fleche {
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--couverture);
+  border-radius: 50%;
+  background: var(--papier);
+  color: var(--couverture-fonce);
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fleche:hover:not(:disabled) {
+  background: var(--couverture);
+  color: #fff;
+}
+
+.fleche:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Cadenas du mode édition ---------- */
+
+.cadenas {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 40;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--couverture-fonce);
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+.cadenas:hover,
+.cadenas:focus-visible {
+  opacity: 1;
+  background: var(--papier);
+}
+
+/* ---------- Animation de page tournée ---------- */
+
+@keyframes tourner-suivant {
+  from { transform: rotateY(-28deg); opacity: 0.3; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes tourner-precedent {
+  from { transform: rotateY(28deg); opacity: 0.3; }
+  to { transform: none; opacity: 1; }
+}
+
+.anim-suivant {
+  transform-origin: left center;
+  animation: tourner-suivant 0.35s ease-out;
+}
+
+.anim-precedent {
+  transform-origin: right center;
+  animation: tourner-precedent 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-suivant,
+  .anim-precedent {
+    animation: none;
+  }
+}
+
+/* ---------- Petits écrans ---------- */
+
+@media (max-width: 640px) {
+  .barre {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .indicateur {
+    display: none;
+  }
+
+  .choix-chapitre select {
+    max-width: 46vw;
+  }
+
+  .app {
+    padding: 8px;
+  }
+
+  .page::before {
+    left: 36px;
+  }
+
+  .page-contenu {
+    left: 48px;
+    right: 18px;
+    font-size: 19px;
+  }
+
+  .chapitre-nom,
+  .titre-sommaire {
+    font-size: 34px;
+  }
+}

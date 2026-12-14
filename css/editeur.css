@@ -1,1 +1,461 @@
-/* editeur.css — Styles propres au mode édition (contours, boutons d'ajout, fenêtres) */
+/* editeur.css — Styles propres au mode édition (panneau, champs, fenêtres, notifications) */
+
+/* ---------- Panneau ---------- */
+
+.panneau-edition {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  width: 420px;
+  overflow-y: auto;
+  background: var(--papier);
+  border-right: 3px dashed var(--couverture);
+  box-shadow: 6px 0 24px rgba(90, 42, 67, 0.15);
+  font-size: 17px;
+}
+
+body.mode-edition:not(.apercu) {
+  padding-left: 420px;
+}
+
+body.apercu .panneau-edition {
+  display: none;
+}
+
+.panneau-entete {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 14px 18px 12px;
+  background: #ffeef4;
+  border-bottom: 2px dashed var(--ligne);
+}
+
+.panneau-entete h2 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 30px;
+  color: var(--couverture-fonce);
+}
+
+.panneau-statut {
+  margin: 2px 0 10px;
+  color: #3f9465;
+}
+
+.panneau-statut.modifie {
+  color: var(--couverture-fonce);
+}
+
+.panneau-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.panneau-actions .bouton {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 16px;
+}
+
+.bouton.discret {
+  border-color: var(--ligne);
+}
+
+.bouton.danger {
+  border-color: var(--perte-bord);
+  background: var(--perte-bord);
+  color: #fff;
+}
+
+.bouton.petit {
+  min-height: 34px;
+  padding: 2px 10px;
+  font-size: 15px;
+}
+
+.bouton.petit.gain {
+  border-color: var(--gain-bord);
+  background: var(--gain);
+}
+
+.bouton.petit.perte {
+  border-color: var(--perte-bord);
+  background: var(--perte);
+}
+
+.bouton.ajout {
+  width: 100%;
+  margin: 8px 0 4px;
+  border-style: dashed;
+}
+
+.panneau-corps {
+  padding: 8px 18px 40px;
+}
+
+.panneau-corps h3 {
+  margin: 18px 0 8px;
+  font-family: var(--police-titre);
+  font-size: 26px;
+  color: var(--couverture-fonce);
+}
+
+/* ---------- Champs ---------- */
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.champ label,
+.champ span {
+  font-size: 15px;
+  color: var(--encre-douce);
+}
+
+.champ input,
+.champ textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid var(--ligne);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--encre);
+  font: inherit;
+  font-size: 17px;
+}
+
+.champ textarea {
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.champ input:focus,
+.champ textarea:focus {
+  border-color: var(--couverture);
+  outline: none;
+}
+
+/* ---------- Chapitres, paragraphes, blocs ---------- */
+
+.chapitre-edition {
+  margin-bottom: 10px;
+  border: 2px solid var(--ligne);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.chapitre-edition > summary {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 19px;
+  list-style: none;
+}
+
+.chapitre-edition > summary::before {
+  content: '▸ ';
+  color: var(--marge);
+}
+
+.chapitre-edition[open] > summary::before {
+  content: '▾ ';
+}
+
+.chapitre-edition[open] {
+  padding-bottom: 8px;
+}
+
+.chapitre-edition > :not(summary) {
+  margin-left: 12px;
+  margin-right: 12px;
+}
+
+.paragraphe-edition {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 2px dashed var(--ligne);
+  border-radius: 12px;
+  background: var(--papier);
+}
+
+.paragraphe-edition h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: normal;
+  color: var(--couverture-fonce);
+}
+
+.bloc-edition {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 4px solid var(--ligne);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.bloc-edition.type-gain {
+  border-left-color: var(--gain-bord);
+  background: #f2fbf5;
+}
+
+.bloc-edition.type-perte {
+  border-left-color: var(--perte-bord);
+  background: #fdf1f3;
+}
+
+.etiquette {
+  font-size: 15px;
+  color: var(--encre-douce);
+}
+
+.ligne-titre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.outils {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.outil {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--ligne);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--encre);
+  font: inherit;
+  cursor: pointer;
+}
+
+.outil:hover:not(:disabled) {
+  border-color: var(--couverture);
+}
+
+.outil:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.outil.danger:hover {
+  border-color: var(--perte-bord);
+  background: var(--perte);
+}
+
+.lien {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--couverture-fonce);
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ajout-blocs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.note {
+  margin: 0;
+  font-size: 15px;
+  color: var(--encre-douce);
+}
+
+/* ---------- Bouton « Retour à l'édition » (aperçu) ---------- */
+
+.retour-edition {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 35;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 2px solid var(--couverture);
+  border-radius: 999px;
+  background: var(--couverture);
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(90, 42, 67, 0.25);
+}
+
+body.mode-edition .cadenas {
+  opacity: 1;
+  color: #3f9465;
+}
+
+/* ---------- Fenêtres modales ---------- */
+
+.modale {
+  width: min(440px, calc(100vw - 32px));
+  padding: 0;
+  border: 3px dashed var(--couverture);
+  border-radius: 18px;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--police-texte);
+}
+
+.modale::backdrop {
+  background: rgba(90, 42, 67, 0.35);
+}
+
+.modale-form {
+  padding: 20px 22px;
+}
+
+.modale-titre {
+  margin: 0 0 8px;
+  font-family: var(--police-titre);
+  font-size: 30px;
+  color: var(--couverture-fonce);
+}
+
+.modale-corps {
+  font-size: 18px;
+}
+
+.modale-corps p {
+  margin: 0 0 8px;
+}
+
+.modale-erreur {
+  color: var(--perte-bord);
+}
+
+.modale-boutons {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ---------- Notifications ---------- */
+
+.notifications {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(380px, calc(100vw - 32px));
+}
+
+.notification {
+  padding: 10px 16px;
+  border: 2px solid var(--couverture);
+  border-radius: 14px;
+  background: var(--papier);
+  font-size: 17px;
+  box-shadow: 0 6px 16px rgba(90, 42, 67, 0.2);
+  animation: apparition 0.2s ease-out;
+}
+
+.notification.succes {
+  border-color: var(--gain-bord);
+  background: var(--gain);
+}
+
+.notification.erreur {
+  border-color: var(--perte-bord);
+  background: var(--perte);
+}
+
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Petits écrans : panneau plein écran ---------- */
+
+@media (max-width: 899px) {
+  .panneau-edition {
+    width: 100%;
+    border-right: none;
+  }
+
+  body.mode-edition:not(.apercu) {
+    padding-left: 0;
+  }
+}
+
+/* ---------- Page de configuration (setup.html) ---------- */
+
+.setup {
+  width: min(680px, calc(100vw - 32px));
+  margin: 32px auto;
+  padding: 28px 32px;
+  border: 3px dashed var(--couverture);
+  border-radius: 20px;
+  background: var(--papier);
+  font-size: 18px;
+}
+
+.setup h1 {
+  margin: 0 0 8px;
+  font-family: var(--police-titre);
+  font-size: 42px;
+  color: var(--couverture-fonce);
+}
+
+.setup h2 {
+  margin: 22px 0 6px;
+  font-size: 22px;
+  color: var(--couverture-fonce);
+}
+
+.setup ol {
+  padding-left: 22px;
+}
+
+.setup li {
+  margin-bottom: 4px;
+}
+
+.setup code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #ffeef4;
+}
+
+.setup textarea {
+  width: 100%;
+  min-height: 160px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.setup .message {
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.setup .message.succes {
+  background: var(--gain);
+}
+
+.setup .message.erreur {
+  background: var(--perte);
+}

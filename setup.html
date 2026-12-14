@@ -3,11 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
   <title>Configuration du mode édition</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="css/journal.css">
+  <link rel="stylesheet" href="css/editeur.css">
 </head>
 <body>
-  <!-- Page utilitaire : chiffre le jeton GitHub avec le mot de passe choisi
-       et produit le contenu de data/config.json (à développer) -->
-  <script type="module" src="js/crypto.js"></script>
+  <main class="setup">
+    <h1>Configurer le mode édition</h1>
+    <p>
+      Cette page chiffre ton jeton GitHub avec ton mot de passe, puis l'enregistre dans
+      <code>data/config.json</code>. Le jeton n'est jamais stocké en clair : seul ton mot de passe permet de le déchiffrer.
+      Tout se passe dans ton navigateur.
+    </p>
+
+    <h2>1. Créer un jeton GitHub</h2>
+    <ol>
+      <li>Sur GitHub : photo de profil → <strong>Settings</strong> → <strong>Developer settings</strong> → <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> → <strong>Generate new token</strong>.</li>
+      <li>Nom : <code>journal-intime</code>. Expiration : par exemple 1 an (il faudra refaire cette page à l'expiration).</li>
+      <li><strong>Repository access</strong> : <em>Only select repositories</em> → <code>journal-intime</code>.</li>
+      <li><strong>Permissions → Repository permissions → Contents</strong> : <em>Read and write</em>. Rien d'autre.</li>
+      <li>Génère le jeton et copie-le (il commence par <code>github_pat_</code>).</li>
+    </ol>
+
+    <h2>2. Choisir le mot de passe et enregistrer</h2>
+    <form id="formulaire">
+      <div class="champ">
+        <label for="depot">Dépôt GitHub</label>
+        <input id="depot" name="depot" required value="TitouanGueguen/journal-intime">
+      </div>
+      <div class="champ">
+        <label for="branche">Branche</label>
+        <input id="branche" name="branche" required value="main">
+      </div>
+      <div class="champ">
+        <label for="jeton">Jeton GitHub</label>
+        <input id="jeton" name="jeton" type="password" required autocomplete="off">
+      </div>
+      <div class="champ">
+        <label for="mdp">Mot de passe du mode édition (12 caractères minimum)</label>
+        <input id="mdp" name="mdp" type="password" required minlength="12" autocomplete="new-password">
+      </div>
+      <div class="champ">
+        <label for="mdp2">Confirmer le mot de passe</label>
+        <input id="mdp2" name="mdp2" type="password" required minlength="12" autocomplete="new-password">
+      </div>
+      <button type="submit" class="bouton principal" id="valider">Chiffrer et enregistrer</button>
+    </form>
+
+    <div id="resultat" hidden>
+      <h2>Résultat</h2>
+      <p id="message" class="message" role="status"></p>
+      <div id="secours" hidden>
+        <p>Si l'enregistrement automatique a échoué, copie ce contenu dans <code>data/config.json</code> sur GitHub :</p>
+        <textarea id="config-json" readonly></textarea>
+      </div>
+      <p><a class="bouton" href="./">← Retour au journal</a></p>
+    </div>
+  </main>
+  <script type="module" src="js/setup.js"></script>
 </body>
 </html>

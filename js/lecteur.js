@@ -1,1 +1,341 @@
 // lecteur.js — Affichage couverture, sommaire, chapitres et navigation page par page
+
+import { paginerLivre } from './pagination.js';
+import { echapper } from './format.js';
+import { stickersPour, washiPour, ICONE_CADENAS, DECOR_COUVERTURE } from './decors.js';
+
+const CLE_POSITION = 'journal-position';
+const CLE_ANIMATIONS = 'journal-animations';
+const LARGEUR_PANNEAU = 420;
+
+const lire = (cle) => {
+  try { return localStorage.getItem(cle); } catch { return null; }
+};
+const ecrire = (cle, valeur) => {
+  try { localStorage.setItem(cle, valeur); } catch { /* stockage indisponible */ }
+};
+
+export class Lecteur {
+  constructor(livre) {
+    this.livre = livre;
+    this.pages = [];
+    this.index = -1; // -1 = couverture, 0 = sommaire
+    this.double = false;
+    this.direction = 0;
+    this.animations = lire(CLE_ANIMATIONS) !== 'non';
+    const $ = (id) => document.getElementById(id);
+    this.el = {
+      barre: $('barre'),
+      couverture: $('couverture'),
+      livre: $('livre'),
+      pages: $('pages'),
+      onglets: $('onglets'),
+      navigation: $('navigation'),
+      precedent: $('precedent'),
+      suivant: $('suivant'),
+      choix: $('choix-chapitre'),
+      indicateur: $('indicateur'),
+      sommaire: $('bouton-sommaire'),
+      animations: $('bouton-animations'),
+      mesure: $('mesure-contenu'),
+    };
+  }
+
+  async demarrer() {
+    if (document.fonts?.ready) await document.fonts.ready;
+    this.lierEvenements();
+    this.calculerTaille();
+    this.paginer();
+    this.lireHash();
+    this.afficher();
+  }
+
+  /** Remplace le livre (mode édition) en gardant la position de lecture. */
+  definirLivre(livre) {
+    const position = this.position();
+    this.livre = livre;
+    this.paginer();
+    this.restaurer(position);
+    this.afficher();
+  }
+
+  /** Recalcule la taille des pages (redimensionnement, ouverture du panneau d'édition). */
+  recalculer() {
+    const position = this.position();
+    this.calculerTaille();
+    this.paginer();
+    this.restaurer(position);
+    this.afficher();
+  }
+
+  // ---------- Taille et pagination ----------
+
+  calculerTaille() {
+    const corps = document.body.classList;
+    const panneau =
+      corps.contains('mode-edition') && !corps.contains('apercu') && window.innerWidth >= 900 ? LARGEUR_PANNEAU : 0;
+    const largeur = window.innerWidth - panneau;
+    const avecOnglets = largeur >= 700;
+    const reserve = avecOnglets ? 56 : 0;
+    this.double = largeur >= 1024;
+
+    const hauteur = Math.max(380, Math.min(window.innerHeight - 56 - 76 - 16, 880));
+    const maxLargeur = (largeur - 32 - reserve) / (this.double ? 2 : 1);
+    const largeurPage = Math.max(260, Math.min(Math.round(hauteur * 0.72), Math.floor(maxLargeur)));
+
+    const racine = document.documentElement.style;
+    racine.setProperty('--page-l', `${largeurPage}px`);
+    racine.setProperty('--page-h', `${hauteur}px`);
+    corps.toggle('double', this.double);
+    corps.toggle('sans-onglets', !avecOnglets);
+  }
+
+  paginer() {
+    this.pages = paginerLivre(this.livre, this.el.mesure);
+    this.construireNavigationChapitres();
+  }
+
+  construireNavigationChapitres() {
+    const chapitres = this.livre.chapitres;
+    this.el.choix.innerHTML =
+      '<option value="sommaire">Sommaire</option>' +
+      chapitres.map((c, i) => `<option value="${i}">${i + 1}. ${echapper(c.nom || 'Sans titre')}</option>`).join('');
+    this.el.onglets.innerHTML = chapitres
+      .map(
+        (c, i) =>
+          `<button type="button" class="onglet onglet-${i % 5}" data-chapitre="${i}" title="${echapper(c.nom || 'Sans titre')}" aria-label="Chapitre ${i + 1} : ${echapper(c.nom || 'Sans titre')}">${i + 1}</button>`,
+      )
+      .join('');
+  }
+
+  premierePage(chapitre) {
+    return this.pages.findIndex((p) => p.chapitre === chapitre);
+  }
+
+  // ---------- Position ----------
+
+  position() {
+    if (this.index < 0) return { couverture: true };
+    const p = this.pages[this.index];
+    if (!p || p.type === 'sommaire') return { sommaire: true };
+    return { chapitre: p.chapitre, page: p.page };
+  }
+
+  restaurer(position) {
+    if (!position || position.couverture) this.index = -1;
+    else if (position.sommaire) this.index = 0;
+    else {
+      let i = this.pages.findIndex((p) => p.chapitre === position.chapitre && p.page === position.page);
+      if (i < 0) {
+        const pagesChapitre = this.pages.filter((p) => p.chapitre === position.chapitre);
+        i = pagesChapitre.length ? this.pages.indexOf(pagesChapitre[pagesChapitre.length - 1]) : this.pages.length - 1;
+      }
+      this.index = Math.max(0, i);
+    }
+    history.replaceState(null, '', this.hashPour(this.index));
+  }
+
+  hashPour(index) {
+    if (index < 0) return '#/couverture';
+    if (index === 0) return '#/sommaire';
+    const p = this.pages[index];
+    return p ? `#/chapitre/${p.chapitre + 1}/page/${p.page}` : '#/sommaire';
+  }
+
+  lireHash() {
+    const hash = location.hash;
+    const m = hash.match(/^#\/chapitre\/(\d+)(?:\/page\/(\d+))?$/);
+    if (hash === '#/sommaire') this.index = 0;
+    else if (m) {
+      const chapitre = Number(m[1]) - 1;
+      const page = Number(m[2] || 1);
+      let i = this.pages.findIndex((p) => p.chapitre === chapitre && p.page === page);
+      if (i < 0) i = this.premierePage(chapitre);
+      this.index = i < 0 ? 0 : i;
+    } else this.index = -1;
+  }
+
+  // ---------- Navigation ----------
+
+  debut() {
+    return this.double ? this.index - (this.index % 2) : this.index;
+  }
+
+  aller(index, direction = 0) {
+    this.direction = direction;
+    const hash = this.hashPour(index);
+    if (location.hash === hash) {
+      this.index = index;
+      this.afficher();
+    } else {
+      location.hash = hash;
+    }
+  }
+
+  suivant() {
+    if (this.index < 0) return this.aller(0, 1);
+    const cible = this.debut() + (this.double ? 2 : 1);
+    if (cible < this.pages.length) this.aller(cible, 1);
+  }
+
+  precedent() {
+    if (this.index < 0) return;
+    const debut = this.debut();
+    if (debut === 0) return this.aller(-1, -1);
+    this.aller(Math.max(0, debut - (this.double ? 2 : 1)), -1);
+  }
+
+  lierEvenements() {
+    window.addEventListener('hashchange', () => {
+      this.lireHash();
+      this.afficher();
+    });
+    this.el.suivant.addEventListener('click', () => this.suivant());
+    this.el.precedent.addEventListener('click', () => this.precedent());
+    this.el.sommaire.addEventListener('click', () => this.aller(0));
+    this.el.choix.addEventListener('change', () => {
+      const v = this.el.choix.value;
+      this.aller(v === 'sommaire' ? 0 : Math.max(0, this.premierePage(Number(v))));
+    });
+    this.el.onglets.addEventListener('click', (e) => {
+      const onglet = e.target.closest('[data-chapitre]');
+      if (onglet) this.aller(Math.max(0, this.premierePage(Number(onglet.dataset.chapitre))));
+    });
+
+    this.el.animations.setAttribute('aria-pressed', String(this.animations));
+    this.el.animations.addEventListener('click', () => {
+      this.animations = !this.animations;
+      this.el.animations.setAttribute('aria-pressed', String(this.animations));
+      ecrire(CLE_ANIMATIONS, this.animations ? 'oui' : 'non');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.closest?.('input, textarea, select, dialog, [contenteditable]')) return;
+      if (e.key === 'ArrowRight') this.suivant();
+      else if (e.key === 'ArrowLeft') this.precedent();
+    });
+
+    // Balayage sur mobile
+    const zone = document.getElementById('app');
+    let depart = null;
+    zone.addEventListener('touchstart', (e) => {
+      depart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    zone.addEventListener('touchend', (e) => {
+      if (!depart) return;
+      const dx = e.changedTouches[0].clientX - depart.x;
+      const dy = e.changedTouches[0].clientY - depart.y;
+      depart = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) this.suivant();
+        else this.precedent();
+      }
+    }, { passive: true });
+
+    let minuterie;
+    window.addEventListener('resize', () => {
+      clearTimeout(minuterie);
+      minuterie = setTimeout(() => this.recalculer(), 200);
+    });
+  }
+
+  // ---------- Affichage ----------
+
+  afficher() {
+    const direction = this.direction;
+    this.direction = 0;
+    const surCouverture = this.index < 0;
+    this.el.couverture.hidden = !surCouverture;
+    this.el.livre.hidden = surCouverture;
+    this.el.barre.hidden = surCouverture;
+    this.el.navigation.hidden = surCouverture;
+
+    if (surCouverture) {
+      this.rendreCouverture();
+      return;
+    }
+
+    const debut = this.debut();
+    const visibles = this.double ? [debut, debut + 1] : [debut];
+    this.el.pages.innerHTML = visibles
+      .map((i, k) => this.rendrePage(i, this.double ? (k === 0 ? 'gauche' : 'droite') : 'seule'))
+      .join('');
+
+    const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (direction && this.animations && !mouvementReduit) {
+      const classe = direction > 0 ? 'anim-suivant' : 'anim-precedent';
+      const cible = this.double ? this.el.pages.children[direction > 0 ? 1 : 0] : this.el.pages.firstElementChild;
+      cible?.classList.add(classe);
+    }
+
+    this.majControles(visibles);
+    const p = this.pages[this.index];
+    if (p?.type === 'contenu') ecrire(CLE_POSITION, this.hashPour(this.index));
+  }
+
+  rendrePage(i, cote) {
+    const p = this.pages[i];
+    if (!p) return `<article class="page ${cote} vide" aria-hidden="true">${washiPour(i)}</article>`;
+    const contenu = p.type === 'sommaire' ? this.htmlSommaire() : p.html;
+    return `<article class="page ${cote}${p.type === 'sommaire' ? ' page-sommaire' : ''}" aria-label="Page ${i + 1}">
+      ${washiPour(i)}<span aria-hidden="true">${stickersPour(i)}</span>
+      <div class="page-contenu">${contenu}</div>
+      <footer class="numero-page" aria-hidden="true">— ${i + 1} —</footer>
+    </article>`;
+  }
+
+  htmlSommaire() {
+    const chapitres = this.livre.chapitres;
+    if (!chapitres.length) {
+      return '<h2 class="titre-sommaire">Sommaire</h2><p class="texte">Le journal est encore tout vide… ✿</p>';
+    }
+    const items = chapitres
+      .map((c, i) => {
+        const page = this.premierePage(i);
+        return `<li><a href="${this.hashPour(page)}"><span class="sommaire-num">${i + 1}.</span> <span class="sommaire-nom">${echapper(c.nom || 'Sans titre')}</span><span class="sommaire-page">p. ${page + 1}</span></a></li>`;
+      })
+      .join('');
+    return `<h2 class="titre-sommaire">Sommaire</h2><ol class="liste-sommaire">${items}</ol>`;
+  }
+
+  rendreCouverture() {
+    const l = this.livre;
+    const position = lire(CLE_POSITION);
+    const reprise = position && position.startsWith('#/chapitre/');
+    this.el.couverture.innerHTML = `
+      <div class="couverture-livre">
+        <div class="couverture-cadre">
+          ${l.couverture ? `<img class="couverture-image" src="${echapper(l.couverture)}" alt="">` : DECOR_COUVERTURE}
+          <h1 class="couverture-titre">${echapper(l.titre || 'Mon journal')}</h1>
+          ${l.sousTitre ? `<p class="couverture-sous-titre">${echapper(l.sousTitre)}</p>` : ''}
+          ${l.auteur ? `<p class="couverture-auteur">${echapper(l.auteur)}</p>` : ''}
+          <div class="couverture-actions">
+            <a class="bouton principal" href="#/sommaire">Ouvrir le journal</a>
+            ${reprise ? `<a class="bouton" href="${echapper(position)}">Reprendre la lecture</a>` : ''}
+          </div>
+        </div>
+        <div class="couverture-fermoir" aria-hidden="true">${ICONE_CADENAS}</div>
+      </div>`;
+  }
+
+  majControles(visibles) {
+    const dernier = visibles[visibles.length - 1];
+    this.el.suivant.disabled = dernier >= this.pages.length - 1;
+    this.el.precedent.disabled = false;
+
+    const p = this.pages[this.index];
+    if (!p || p.type === 'sommaire') {
+      this.el.indicateur.textContent = 'Sommaire';
+      this.el.choix.value = 'sommaire';
+    } else {
+      this.el.indicateur.textContent = `Chapitre ${p.chapitre + 1} – page ${p.page} / ${p.total}`;
+      this.el.choix.value = String(p.chapitre);
+    }
+    for (const onglet of this.el.onglets.children) {
+      const actif = p?.type === 'contenu' && Number(onglet.dataset.chapitre) === p.chapitre;
+      onglet.classList.toggle('actif', actif);
+      if (actif) onglet.setAttribute('aria-current', 'true');
+      else onglet.removeAttribute('aria-current');
+    }
+  }
+}

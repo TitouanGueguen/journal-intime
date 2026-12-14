@@ -4,5 +4,6 @@
   "fichier": "data/livre.json",
   "jetonChiffre": "",
   "sel": "",
-  "iv": ""
+  "iv": "",
+  "iterations": 250000
 }

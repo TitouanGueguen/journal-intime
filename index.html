@@ -4,12 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mon journal intime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Patrick+Hand&display=swap">
   <link rel="stylesheet" href="css/journal.css">
   <link rel="stylesheet" href="css/editeur.css">
 </head>
 <body>
-  <!-- Point d'entrée du site : couverture, sommaire et pages du journal (à développer) -->
-  <main id="app"></main>
+  <!-- Panneau du mode édition (rempli par js/editeur.js) -->
+  <aside id="panneau-edition" class="panneau-edition" hidden aria-label="Mode édition"></aside>
+
+  <!-- Barre du haut : sommaire, choix du chapitre, position -->
+  <header id="barre" class="barre" hidden>
+    <button type="button" id="bouton-sommaire" class="bouton-barre">Sommaire</button>
+    <label class="choix-chapitre">
+      <span class="visuellement-cache">Aller au chapitre</span>
+      <select id="choix-chapitre"></select>
+    </label>
+    <p id="indicateur" class="indicateur" aria-live="polite"></p>
+    <button type="button" id="bouton-animations" class="bouton-barre bouton-icone" aria-pressed="true" title="Animation des pages">✨</button>
+  </header>
+
+  <main id="app" class="app">
+    <section id="couverture" class="couverture" aria-label="Couverture du journal"></section>
+    <section id="livre" class="livre" hidden>
+      <div id="pages" class="pages"></div>
+      <nav id="onglets" class="onglets" aria-label="Marque-pages des chapitres"></nav>
+    </section>
+  </main>
+
+  <nav id="navigation" class="navigation" hidden aria-label="Pages">
+    <button type="button" id="precedent" class="fleche" aria-label="Page précédente">‹</button>
+    <button type="button" id="suivant" class="fleche" aria-label="Page suivante">›</button>
+  </nav>
+
+  <button type="button" id="retour-edition" class="retour-edition" hidden>✎ Retour à l'édition</button>
+  <button type="button" id="cadenas" class="cadenas" aria-label="Mode édition"></button>
+  <div id="notifications" class="notifications" aria-live="polite"></div>
+
+  <!-- Page invisible servant à mesurer le texte pour la pagination -->
+  <div class="page mesure" aria-hidden="true"><div id="mesure-contenu" class="page-contenu"></div></div>
+
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
