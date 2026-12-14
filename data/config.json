@@ -2,8 +2,8 @@
   "depot": "TitouanGueguen/journal-intime",
   "branche": "main",
   "fichier": "data/livre.json",
-  "jetonChiffre": "",
-  "sel": "",
-  "iv": "",
+  "jetonChiffre": "nTzZio8NypPDfRU99lF1UTAhXo9yNwcc4uF18sGK0gtQNgSFaMc9Y+8eO+mct3sIdaoKGdBVhiTlazNE98g7kgX3kGYt4FMGdlWf6XfpRJTrrQKC1Ppcuy+xuJjGaXvJTKVeu6iOCzUbRU2T6A==",
+  "sel": "V/iNEksxT2MqyeFFNAViVQ==",
+  "iv": "9K+9SbVQ52Y6K2fh",
   "iterations": 250000
 }
