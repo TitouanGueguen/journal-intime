@@ -1,7 +1,127 @@
 {
   "titre": "Mon journal",
-  "sousTitre": "",
-  "auteur": "",
+  "sousTitre": "Tu a vus mes lunettes? Elles sont belles mes lunettes !",
+  "auteur": "Misaki Senju",
   "couverture": "",
-  "chapitres": []
+  "chapitres": [
+    {
+      "id": "ch-pvfx60z",
+      "nom": "Palier 1 - 3",
+      "paragraphes": [
+        {
+          "id": "p-zw4aeqo",
+          "titre": "Entrainement",
+          "sousTitre": "",
+          "blocs": [
+            {
+              "type": "texte",
+              "contenu": "Cher journal,\nAujourd'hui je me suis entrainer au ninjutsu, mais je n'y arrive pas.\nJ'ai beau essayer encore et encore je n'arrive a faire rien d'autre que de soigner... Je vais continuer mon entrainement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-bh0xlgj",
+      "nom": "Palier 4",
+      "paragraphes": [
+        {
+          "id": "p-7e76jf9",
+          "titre": "Reflexion",
+          "sousTitre": "",
+          "blocs": [
+            {
+              "type": "texte",
+              "contenu": "Cher journal,\nAujourd'hui encore je n'ai pas réussis a développer mon ninjutsu autre que medical, cependant j'ai réfléchis a une solution.\n\nSi renforcer le corps est la seule chose que je sait faire, je vais me spécialiser dedans. Je vais accumuler mon chakra jusqu'à que je soit assez forte pour me défendre. "
+            },
+            {
+              "type": "gain",
+              "libelle": "Début de l'entrainement",
+              "valeur": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-hfioa7u",
+      "nom": "Palier 5",
+      "paragraphes": [
+        {
+          "id": "p-p4fa99a",
+          "titre": "Entrainement",
+          "sousTitre": "",
+          "blocs": [
+            {
+              "type": "texte",
+              "contenu": "Cher journal,\nAujourd'hui j'ai enfin réussis mon premier entrainement, j'ai appris a accumuler mon chakra au niveau de mon front, cela a pour but de renforcer mon corps.\n\nPour la première fois je me sent légère, et j'ai l'impression d'être capable de me défendre."
+            },
+            {
+              "type": "gain",
+              "libelle": "Gain du sceau Yin (Byakugou)",
+              "valeur": ""
+            },
+            {
+              "type": "gain",
+              "libelle": "Gain de frappe brise roche (première tech)",
+              "valeur": ""
+            },
+            {
+              "type": "perte",
+              "libelle": "Perte définitive de pouvoir maitriser le ninjutsu ou toutes spé offensive",
+              "valeur": ""
+            },
+            {
+              "type": "perte",
+              "libelle": "Perte définitive de pouvoir maitriser une 2eme ou 3eme spé",
+              "valeur": ""
+            },
+            {
+              "type": "perte",
+              "libelle": "Perte définitive de pouvoir maitriser les technique médicales offensive",
+              "valeur": ""
+            },
+            {
+              "type": "perte",
+              "libelle": "Perte définitive de pouvoir maitriser les technique offensive senju",
+              "valeur": ""
+            },
+            {
+              "type": "perte",
+              "libelle": "Perte définitive de pouvoir avoir la limace ou autre (faut faire croquer les autres)",
+              "valeur": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-cgtbt6s",
+      "nom": "Palier 6",
+      "paragraphes": [
+        {
+          "id": "p-211y7o6",
+          "titre": "Jour 1 :",
+          "sousTitre": "",
+          "blocs": [
+            {
+              "type": "texte",
+              "contenu": "Cher journal,\nAujourd'hui je continue mon entrainement de nouveau, je me pose en tailleur dans un endroit calme, je fait le vide dans mon esprit et j'apprend a manier mon chakra et je m'entraine a le concentrer de manière naturelle au niveau de mon front. \n\nEnsuite, je m'entraine physiquement, je fait des pompes, du sport, j'entraine ma force sur des arbres ou rochers."
+            }
+          ]
+        },
+        {
+          "id": "p-a7tsdwl",
+          "titre": "Jour 2 :",
+          "sousTitre": "",
+          "blocs": [
+            {
+              "type": "texte",
+              "contenu": "Cher journal,\nAujourd'hui je n'ai encore rien fait ;)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
