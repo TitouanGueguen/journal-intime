@@ -117,7 +117,45 @@
           "blocs": [
             {
               "type": "texte",
-              "contenu": "Cher journal,\nAujourd'hui je n'ai encore rien fait ;)"
+              "contenu": "Cher journal,\nAujourd'hui je n'ai rien fait ;)"
+            }
+          ]
+        },
+        {
+          "id": "p-zuchd02",
+          "titre": "Jour 3 :",
+          "sousTitre": "",
+          "blocs": [
+            {
+              "type": "texte",
+              "contenu": "Cher journal,\nAujourd'hui je me suis de nouveau entrainer, j'ai l'impression que je vais bientôt devenir plus forte ! :D"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-fsc89en",
+      "nom": "Palier 7",
+      "paragraphes": [
+        {
+          "id": "p-eawqa0z",
+          "titre": "Jour 1 :",
+          "sousTitre": "",
+          "blocs": [
+            {
+              "type": "texte",
+              "contenu": "Cher journal,\nAujourd'hui je me suis entrainer, et j'ai eu l'impression de devenir plus forte.\nCependant j'ai l'impression que plus ca vas, plus j'ai du mal a renforcer mon corps a l'aide de mes techniques plus classique."
+            },
+            {
+              "type": "perte",
+              "libelle": "Souffle soporifique (je l'aurais eu sinon)",
+              "valeur": ""
+            },
+            {
+              "type": "perte",
+              "libelle": "Auto défense (spell d'auto renforcement)",
+              "valeur": ""
             }
           ]
         }
